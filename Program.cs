@@ -45,7 +45,7 @@ namespace Lab_05_C__
                         case "4": DoAddAchievement(football, checker); break;
                         case "5": DoDeleteCountry(football, checker); break;
                         case "6": DoDeleteClub(football, checker); break;
-                        case "7": DoQuery1(football,checker); break;
+                        case "7": DoQuery1(football, checker); break;
                         case "8": DoQuery2(football); break;
                         case "9": DoQuery3(football); break;
                         case "10": DoQuery4(football, checker); break;
@@ -83,7 +83,7 @@ namespace Lab_05_C__
             Console.WriteLine(" 4. Добавить достижения");
             Console.WriteLine(" 5. Удалить страну (по id)");
             Console.WriteLine(" 6. Удалить клуб (по id)");
-            Console.WriteLine(" 7. Запрос 1: все клубы по алфавиту (1 табл., перечень)");
+            Console.WriteLine(" 7. Запрос 1: все клубы по диапазону ID (1 табл., перечень)");
             Console.WriteLine(" 8. Запрос 2: общее число клубов (1 табл., значение)");
             Console.WriteLine(" 9. Запрос 3: клубы + страны (2 табл., перечень)");
             Console.WriteLine("10. Запрос 4: золото страны (3 табл., значение)");
@@ -101,7 +101,7 @@ namespace Lab_05_C__
                 return;
             }
 
-            var country = new Countries();
+            var country = new Country();
             country.CountryName = name;
 
             bool added = football.AddCountry(country);   
@@ -137,7 +137,7 @@ namespace Lab_05_C__
                 return;
             }
 
-            var club = new Clubs();
+            var club = new Club();
             club.ClubName = name;
             club.CountryId = countryId;
 
@@ -171,7 +171,7 @@ namespace Lab_05_C__
             int silver = checker.ReadInt("Серебро: ");
             int bronze = checker.ReadInt("Бронза: ");
 
-            var ach = new Achievements();
+            var ach = new Achievement();
             ach.ClubId = clubId;
             ach.Gold = gold;
             ach.Silver = silver;

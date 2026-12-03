@@ -14,30 +14,30 @@ namespace Lab_05_C__
     internal class Football
     {
         private readonly string _path;
-        private List<Countries> _countries = new();
-        private List<Clubs> _clubs = new();
-        private List<Achievements> _achievements = new();
+        private List<Country> _countries = new();
+        private List<Club> _clubs = new();
+        private List<Achievement> _achievements = new();
 
         public Football(string path)
         {
             _path = path;
 
-            _countries = new List<Countries>();
-            _clubs = new List<Clubs>();
-            _achievements = new List<Achievements>();
+            _countries = new List<Country>();
+            _clubs = new List<Club>();
+            _achievements = new List<Achievement>();
         }
 
-        public List<Countries> Countries
+        public List<Country> Countries
         {
             get { return _countries; }
         }
 
-        public List<Clubs> Clubs
+        public List<Club> Clubs
         {
             get { return _clubs; }
         }
 
-        public List<Achievements> Achievements
+        public List<Achievement> Achievements
         {
             get { return _achievements; }
         }
@@ -56,7 +56,7 @@ namespace Lab_05_C__
                         IRow row = sheetCountries.GetRow(i);
                         if (row == null) continue;
 
-                        var country = new Countries();
+                        var country = new Country();
                         country.CountryId = (int)row.GetCell(0).NumericCellValue;
                         country.CountryName = row.GetCell(1)?.ToString() ?? "";
 
@@ -72,7 +72,7 @@ namespace Lab_05_C__
                         IRow row = sheetClubs.GetRow(i);
                         if (row == null) continue;
 
-                        var club = new Clubs();
+                        var club = new Club();
                         club.ClubId = (int)row.GetCell(0).NumericCellValue;
                         club.ClubName = row.GetCell(1)?.ToString() ?? "";
                         club.CountryId = (int)row.GetCell(2).NumericCellValue;
@@ -89,7 +89,7 @@ namespace Lab_05_C__
                         IRow row = sheetAchievements.GetRow(i);
                         if (row == null) continue;
 
-                        var ach = new Achievements();
+                        var ach = new Achievement();
                         ach.ClubId = (int)row.GetCell(0).NumericCellValue;
                         ach.Gold = (int)row.GetCell(1).NumericCellValue;
                         ach.Silver = (int)row.GetCell(2).NumericCellValue;
@@ -111,6 +111,7 @@ namespace Lab_05_C__
 
             }
         }
+
         public void PrintAll()
         {
             Console.WriteLine("Страны");
@@ -149,7 +150,7 @@ namespace Lab_05_C__
 
             return _clubs.RemoveAll(c => c.ClubId == id) > 0;
         }
-        public bool AddCountry(Countries c)
+        public bool AddCountry(Country c)
         {
             if (_countries.Any(x => x.CountryName == c.CountryName))
                 return false;   
@@ -158,7 +159,7 @@ namespace Lab_05_C__
             _countries.Add(c);
             return true;
         }
-        public bool AddClub(Clubs cl)
+        public bool AddClub(Club cl)
         {
             if (_clubs.Any(x => x.ClubName == cl.ClubName))
                 return false;   
@@ -167,7 +168,7 @@ namespace Lab_05_C__
             _clubs.Add(cl);
             return true;
         }
-        public bool AddAchievement(Achievements a)
+        public bool AddAchievement(Achievement a)
         {
             if (_achievements.Any(x => x.ClubId == a.ClubId))
                 return false;
@@ -175,7 +176,7 @@ namespace Lab_05_C__
             _achievements.Add(a);
             return true;
         }
-        public List<Clubs> ClubsInIdRange(int from, int to)
+        public List<Club> ClubsInIdRange(int from, int to)
         {
             return _clubs
                 .Where(c => c.ClubId >= from && c.ClubId <= to)
